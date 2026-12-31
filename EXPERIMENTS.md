@@ -18,7 +18,7 @@ The most consequential shortcut was borrowing the Linux ARM64 target slot. That 
 
 The compiler can reproduce its own mistakes. Workspace checking passed, while lint and parts of the regression suite failed. Of 246 planned commands, 151 ended before the run was stopped. One additional command was interrupted. In the architecture selection, 249 tests passed and 47 failed. Other batches included timeouts and missing dependencies. I have no matched baseline for assigning causes.
 
-I'd like to see whether two successive builds also agree on a physical RV64GC board. The [upstream RISC-V discussion](https://github.com/anomalyco/blood/issues/181) includes complementary work on C-callable static libraries.
+The [RISC-V build report](https://github.com/spital/blood/issues/2) covers the bootstrap, ABI measurements, disk usage and regression results. I [shared the self-hosting results upstream](https://github.com/anomalyco/blood/issues/181#issuecomment-8255731094) alongside [earlier work on C-callable static libraries](https://github.com/anomalyco/blood/issues/181#issuecomment-8107251183). I’d like to see whether two successive builds also agree on a physical RV64GC board.
 
 ## A separate experiment on x86-64
 
@@ -34,5 +34,7 @@ I used 51 Codility algorithm exercises to investigate the edit, build and test c
 Those timings describe developer feedback. They do not measure algorithm throughput or compare language speeds.
 
 My favorite example was a separate, deliberately broken maximum function. It returned the smaller input. Type checking accepted it, and equal inputs hid the mistake. With 255 and 0, the runtime postcondition caught it. That is why I would keep a simple reference implementation alongside an optimized one, even with a strong type system.
+
+My [language evaluation](https://github.com/spital/blood/issues/1) compares Blood with Rust, TypeScript and Rattle and explains what I learned from calling Blood from Python and Rust.
 
 The [Blood project](https://github.com/anomalyco/blood) is early pre-alpha. I would try a small, replaceable native component next and measure its full cost from the calling application before migrating a larger system.

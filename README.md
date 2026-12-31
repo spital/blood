@@ -2,21 +2,19 @@
 
 *Independent engineering notes by [spital](https://github.com/spital) · December 2026*
 
-Could Blood compile itself on a CPU architecture it didn’t support? I bootstrapped Blood 0.0.26 from x86-64, then let the RISC-V compiler and Clang 22 take over on Debian 13 under QEMU. **The two resulting compiler binaries matched across all 51,104,064 bytes.**
+I wanted to know whether Blood could compile itself on a CPU architecture it didn’t support. I bootstrapped the first compiler on x86-64, then ran RISC-V Blood and Clang 22 on Debian 13 under QEMU. **Two successive compiler builds produced exactly the same 51,104,064 bytes.**
+
+[Experiment overview](./EXPERIMENTS.md) · [RISC-V build report](https://github.com/spital/blood/issues/2) · [Language evaluation](https://github.com/spital/blood/issues/1) · [My findings in the upstream discussion](https://github.com/anomalyco/blood/issues/181#issuecomment-8255731094)
 
 | What I investigated | What I observed |
 |---|---|
-| [RV64 self-hosting](./EXPERIMENTS.md#from-x86-64-to-a-self-hosting-rv64-compiler) | The stage 2 compiler sealed 390 standard library files and passed the self-build checks in 57 minutes. The next rebuild took 44 minutes. |
+| RV64 self-hosting | The stage 2 compiler sealed 390 standard library files and passed the self-build checks in 57 minutes. The next rebuild took 44 minutes. |
 | Python and Rust interoperability | Both languages called the same RV64 shared library. Python distinguished a valid zero from a division-by-zero trap and made another successful call. |
-| [51 algorithm exercises on x86-64](./EXPERIMENTS.md#a-separate-experiment-on-x86-64) | All 62 tests passed in each of three modes. Four comparisons against independent implementations covered 8,192 additional seeded cases. |
+| 51 algorithm exercises on x86-64 | All 62 tests passed in each of three modes. Four comparisons against independent implementations covered 8,192 additional seeded cases. |
 
 **The trade-off.** I repurposed the Linux ARM64 target, which broke ARM64 compatibility. Measuring the runtime data structures caught a subtle problem. Blood reserved 320 bytes for trap recovery on ARM64, but Debian’s RISC-V `jmp_buf` needed 344. The wider regression run ended early with failures and timeouts. Physical hardware remains untested.
 
 I used AI coding agents to help implement changes and analyze results. This fork shares my findings. The experimental port and exercise solutions remain private.
-
-**[Read the experiment report](./EXPERIMENTS.md)** · [Upstream RISC-V discussion #181](https://github.com/anomalyco/blood/issues/181)
-
-Search this fork’s issues for [language comparisons](https://github.com/spital/blood/issues?q=is%3Aissue+in%3Atitle+Rust) or [RISC-V builds](https://github.com/spital/blood/issues?q=is%3Aissue+in%3Atitle+RISC-V).
 
 ---
 
