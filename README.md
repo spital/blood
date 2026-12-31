@@ -1,3 +1,5 @@
+> **Independent engineering notes** · [Blood on RISC-V, Python and Rust interoperability, and 51 algorithm exercises](./EXPERIMENTS.md)
+
 <div align="center">
 
 <img src="docs/assets/blood.svg" alt="Blood" width="320">
